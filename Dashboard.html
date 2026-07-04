@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Dashboard</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="dashboard-shell">
+        <button class="menu-toggle" id="menuToggle" title="Toggle menu" aria-label="Toggle menu">☰</button>
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <h2>TaskFlow</h2>
+                <p>Personal productivity</p>
+            </div>
+            <nav>
+                <a class="nav-link active" href="Dashboard.html">📊 Dashboard</a>
+                <a class="nav-link" href="Taskmanager.html">🗂️ Task Manager</a>
+                <a class="nav-link" href="Calendar.html">📅 Calendar</a>
+                <a class="nav-link" href="Pending.html">⏳ Pending</a>
+                <a class="nav-link" href="Process.html">⚙️ In Progress</a>
+                <a class="nav-link" href="Completed.html">✅ Completed</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-card">
+                    <h3>Stay focused</h3>
+                    <p>Your tasks, priorities, and progress live together in one beautiful workspace.</p>
+                </div>
+                <button class="btn btn-danger btn-logout" id="logoutBtn" style="width: 100%; margin-top: 16px;">🚪 Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div>
+                    <p class="eyebrow">Dashboard</p>
+                    <h1 id="welcomeHeading">Welcome back</h1>
+                </div>
+                <button class="btn btn-theme" id="themeToggleBtn" title="Toggle dark mode">🌙</button>
+            </div>
+
+            <section class="welcome-card">
+                <div>
+                    <h2 id="welcomeMessage">Your personal plan is ready.</h2>
+                    <p style="margin:8px 0 0; color:rgba(255,255,255,0.9);">Track priorities, manage tasks, and celebrate progress every day.</p>
+                </div>
+                <div class="progress-pill" id="progressPill">0% done</div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalTasks">0</h3>
+                    <p>Total tasks</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="completedTasks">0</h3>
+                    <p>Completed</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="pendingTasks">0</h3>
+                    <p>Pending</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="inProgressTasks">0</h3>
+                    <p>In progress</p>
+                </div>
+            </section>
+
+            <section class="task-grid">
+                <div class="section-card">
+                    <h3>Add a new task</h3>
+                    <form class="task-form" id="taskForm">
+                        <div class="field">
+                            <label for="taskTitle">Task title</label>
+                            <input id="taskTitle" required placeholder="Example: Review project notes">
+                        </div>
+                        <div class="field">
+                            <label for="taskDescription">Description</label>
+                            <textarea id="taskDescription" placeholder="Add task details and notes..." rows="3"></textarea>
+                        </div>
+                        <div class="field">
+                            <label for="taskPriority">Priority</label>
+                            <select id="taskPriority">
+                                <option value="High">High</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="taskStatus">Status</label>
+                            <select id="taskStatus">
+                                <option value="To Do" selected>Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="taskDueDate">Due date</label>
+                            <input type="date" id="taskDueDate">
+                        </div>
+                        <button class="btn btn-primary" type="submit">Add task</button>
+                    </form>
+                </div>
+
+                <div class="section-card">
+                    <h3>Work board</h3>
+                    <div class="task-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px;">
+                        <div>
+                            <h4>Pending</h4>
+                            <div class="task-list" id="pendingList"></div>
+                        </div>
+                        <div>
+                            <h4>In Progress</h4>
+                            <div class="task-list" id="inProgressList"></div>
+                        </div>
+                        <div>
+                            <h4>Completed</h4>
+                            <div class="task-list" id="completedList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="Theme.js"></script>
+    <script src="Dashboard.js"></script>
+    <script src="MobileMenu.js"></script>
+</body>
+</html>

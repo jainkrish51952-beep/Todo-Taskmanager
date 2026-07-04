@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Completed Tasks</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="dashboard-shell">
+        <button class="menu-toggle" id="menuToggle" title="Toggle menu" aria-label="Toggle menu">☰</button>
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <h2>TaskFlow</h2>
+                <p>Personal productivity</p>
+            </div>
+            <nav>
+                <a class="nav-link" href="Dashboard.html">📊 Dashboard</a>
+                <a class="nav-link" href="Taskmanager.html">🗂️ Task Manager</a>
+                <a class="nav-link" href="Calendar.html">📅 Calendar</a>
+                <a class="nav-link" href="Pending.html">⏳ Pending</a>
+                <a class="nav-link" href="Process.html">⚙️ In Progress</a>
+                <a class="nav-link active" href="Completed.html">✅ Completed</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-card">
+                    <h3>Stay focused</h3>
+                    <p>Your tasks, priorities, and progress live together in one beautiful workspace.</p>
+                </div>
+                <button class="btn btn-danger btn-logout" id="logoutBtn" style="width: 100%; margin-top: 16px;">🚪 Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div>
+                    <p class="eyebrow">Completed Tasks</p>
+                    <h1 id="welcomeHeading">Your Achievements</h1>
+                </div>
+                <button class="btn btn-theme" id="themeToggleBtn" title="Toggle dark mode">🌙</button>
+            </div>
+
+            <section class="welcome-card">
+                <div>
+                    <h2 id="completedMessage">Celebrate your progress!</h2>
+                    <p style="margin:8px 0 0; color:rgba(255,255,255,0.9);">Here are all the tasks you've completed. You're making great progress!</p>
+                </div>
+                <div class="progress-pill" id="completedCount">0 tasks</div>
+            </section>
+
+            <section class="section-card">
+                <h3>All Completed Tasks</h3>
+                <div class="task-list" id="completedTaskList" style="margin-top: 16px;"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="Theme.js"></script>
+    <script src="Completed.js"></script>
+    <script src="MobileMenu.js"></script>
+</body>
+</html>

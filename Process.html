@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | In Progress</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="dashboard-shell">
+        <button class="menu-toggle" id="menuToggle" title="Toggle menu" aria-label="Toggle menu">☰</button>
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <h2>TaskFlow</h2>
+                <p>Personal productivity</p>
+            </div>
+            <nav>
+                <a class="nav-link" href="Dashboard.html">📊 Dashboard</a>
+                <a class="nav-link" href="Taskmanager.html">🗂️ Task Manager</a>
+                <a class="nav-link" href="Calendar.html">📅 Calendar</a>
+                <a class="nav-link" href="Pending.html">⏳ Pending</a>
+                <a class="nav-link active" href="Process.html">⚙️ In Progress</a>
+                <a class="nav-link" href="Completed.html">✅ Completed</a>
+                
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-card">
+                    <h3>Keep moving</h3>
+                    <p>Track and manage tasks that are actively being worked on.</p>
+                </div>
+                <button class="btn btn-danger btn-logout" id="logoutBtn" style="width: 100%; margin-top: 16px;">🚪 Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div>
+                    <p class="eyebrow">In Progress Tasks</p>
+                    <h1 id="welcomeHeading">Currently Working On</h1>
+                </div>
+                <button class="btn btn-theme" id="themeToggleBtn" title="Toggle dark mode">🌙</button>
+            </div>
+
+            <section class="welcome-card">
+                <div>
+                    <h2 id="processMessage">Stay focused on your work</h2>
+                    <p style="margin:8px 0 0; color:rgba(255,255,255,0.9);">Keep track of tasks you're actively working on right now.</p>
+                </div>
+                <div class="progress-pill" id="processCount">0 tasks</div>
+            </section>
+
+            <section class="section-card">
+                <h3>All In Progress Tasks</h3>
+                <div class="task-list" id="processTaskList" style="margin-top: 16px;"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="Theme.js"></script>
+    <script src="Process.js"></script>
+    <script src="MobileMenu.js"></script>
+</body>
+</html>

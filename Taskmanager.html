@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Task Manager</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="dashboard-shell">
+        <button class="menu-toggle" id="menuToggle" title="Toggle menu" aria-label="Toggle menu">☰</button>
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <h2>TaskFlow</h2>
+                <p>Personal productivity</p>
+            </div>
+            <nav>
+                <a class="nav-link" href="Dashboard.html">📊 Dashboard</a>
+                <a class="nav-link active" href="Taskmanager.html">🗂️ Task Manager</a>
+                <a class="nav-link" href="Calendar.html">📅 Calendar</a>
+                <a class="nav-link" href="Pending.html">⏳ Pending</a>
+                <a class="nav-link" href="Process.html">⚙️ In Progress</a>
+                <a class="nav-link" href="Completed.html">✅ Completed</a>
+               
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-card">
+                    <h3>Stay on track</h3>
+                    <p>Use the task manager to sort your priorities and keep every important item visible.</p>
+                </div>
+                <button class="btn btn-danger btn-logout" id="logoutBtn" style="width: 100%; margin-top: 16px;">🚪 Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div>
+                    <p class="eyebrow">Task Manager</p>
+                    <h1>Focus on what matters most</h1>
+                </div>
+                <button class="btn btn-theme" id="themeToggleBtn" title="Toggle dark mode">🌙</button>
+            </div>
+
+            <section class="section-card">
+                <div class="task-controls">
+                    <input type="text" id="searchBar" placeholder="Search by task name..." style="flex:1;">
+                    <select id="filterPriority">
+                        <option value="All">All Priorities</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                    <select id="filterStatus">
+                        <option value="All">All Statuses</option>
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                    <select id="sortBy">
+                        <option value="none">Sort By...</option>
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="priority-desc">Priority (High to Low)</option>
+                        <option value="priority-asc">Priority (Low to High)</option>
+                    </select>
+                    <button class="btn btn-primary" id="openTaskModalBtn" type="button">+ Add New Task</button>
+                </div>
+                <div class="task-list" id="taskList"></div>
+            </section>
+
+            <div class="modal-overlay hidden" id="taskModalOverlay">
+                <div class="modal-card">
+                    <div class="modal-header">
+                        <h3>Add New Task</h3>
+                        <button class="btn btn-sm btn-secondary" id="closeTaskModalBtn" type="button">✕</button>
+                    </div>
+                    <form id="taskModalForm" class="task-form">
+                        <div class="field">
+                            <label for="taskTitle">Task Name</label>
+                            <input type="text" id="taskTitle" placeholder="Enter task name" required>
+                        </div>
+                        <div class="field">
+                            <label for="taskDescription">Description</label>
+                            <textarea id="taskDescription" rows="3" placeholder="Add task details"></textarea>
+                        </div>
+                        <div class="task-controls">
+                            <select id="taskPriority">
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                                <option value="High">High</option>
+                            </select>
+                            <select id="taskStatus">
+                                <option value="To Do">To Do</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                            <input type="date" id="taskDueDate">
+                        </div>
+                        <div class="task-actions" style="justify-content:flex-end; margin-top:8px;">
+                            <button class="btn btn-secondary btn-sm" type="button" id="cancelTaskModalBtn">Cancel</button>
+                            <button class="btn btn-primary btn-sm" type="submit">Save Task</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="Theme.js"></script>
+    <script src="Taskmanager.js"></script>
+    <script src="MobileMenu.js"></script>
+    <script>
+        document.querySelectorAll('.logout-link').forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                event.preventDefault();
+                sessionStorage.removeItem('user');
+                window.location.href = link.getAttribute('href');
+            });
+        });
+    </script>
+</body>
+</html>
